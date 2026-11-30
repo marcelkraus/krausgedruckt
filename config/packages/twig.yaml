@@ -1,11 +1,12 @@
 twig:
     default_path: '%kernel.project_dir%/templates'
-    # The Instagram account is linked from several templates; as a global the
-    # address sits in exactly one place in the project.
+    # The Instagram account and the LinkedIn page are linked from several
+    # templates; as globals their addresses sit in exactly one place.
     globals:
         contact_email_address: '%app.contact_email_address%'
         instagram_url: '%app.instagram_url%'
         legal_email_address: '%app.legal_email_address%'
+        linkedin_url: '%app.linkedin_url%'
         minimum_order_value: '%app.minimum_order_value%'
         phone_number: '%app.phone_number%'
 
