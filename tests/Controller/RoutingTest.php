@@ -6,7 +6,7 @@ namespace App\Tests\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-final class RouteSmokeTest extends WebTestCase
+final class RoutingTest extends WebTestCase
 {
     /**
      * @return array<string, array{0: string}>
@@ -66,6 +66,52 @@ final class RouteSmokeTest extends WebTestCase
         $client->request('GET', '/kontakt-per-whats-app');
 
         self::assertResponseRedirects('https://wa.me/message/DE6XB6KKERAZM1');
+    }
+
+    public function testTheMailEntryPointRedirectsToTheMailbox(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/kontakt-per-email');
+
+        self::assertResponseRedirects('mailto:mail@krausgedruckt.de');
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('renderingRouteProvider')]
+    public function testTheMailAddressNeverAppearsInTheMarkup(string $path): void
+    {
+        $client = static::createClient();
+        $client->request('GET', $path);
+        $body = (string) $client->getResponse()->getContent();
+
+        self::assertStringNotContainsString('mail@krausgedruckt.de', $body, $path);
+        self::assertStringNotContainsString('mailto:', $body, $path);
+    }
+
+    // Both halves: the readable disclosure and the decoy only the markup carries.
+    #[\PHPUnit\Framework\Attributes\DataProvider('legalPageProvider')]
+    public function testTheLegalPagesSpellTheMailboxOutBehindADecoy(string $path): void
+    {
+        $client = static::createClient();
+        $client->request('GET', $path);
+        $body = (string) $client->getResponse()->getContent();
+
+        self::assertStringContainsString(
+            'mail+legal@<span style="display:none" aria-hidden="true">nospam.</span>krausgedruckt.de',
+            $body,
+            $path,
+        );
+        self::assertStringNotContainsString('mail(at)', $body, $path);
+    }
+
+    /**
+     * @return array<string, array{0: string}>
+     */
+    public static function legalPageProvider(): array
+    {
+        return [
+            'Datenschutz' => ['/datenschutz'],
+            'Impressum' => ['/impressum'],
+        ];
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('renderingRouteProvider')]
