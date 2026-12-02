@@ -1,5 +1,5 @@
 {# The date is printed with `timezone: false`, or a post just after midnight
-   stands under the wrong day. Expects: post. #}
+   stands under the wrong day. #}
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ post.metaTitle }} · krausgedruckt von Marcel Kraus{% endblock %}
@@ -10,9 +10,9 @@
         <div class="border-b border-neutral-200 bg-surface-warm pt-20">
             <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
                 {{ include('partials/_link_arrow.html.twig', {
+                    back: true,
                     href: path('app_blog'),
                     label: 'Alle Beiträge',
-                    back: true,
                     tone: 'muted',
                 }, with_context: false) }}
 
@@ -42,6 +42,6 @@
             </div>
         </div>
 
-        {{ include('partials/_conversion_band.html.twig', {title: 'Und jetzt deins?', text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten.'}, with_context: false) }}
+        {{ include('partials/_conversion_band.html.twig', {text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten.', title: 'Und jetzt deins?'}, with_context: false) }}
     </article>
 {% endblock %}

@@ -1,13 +1,13 @@
 {# The teaser loses its links: under the stretched heading link they could be
-   focused but never clicked. Expects: post. #}
+   focused but never clicked. #}
 {% embed 'partials/_card.html.twig' with {
     class: class|default(''),
-    href: path('app_blog_post', {year: post.getYear(), slug: post.slug}),
-    title: post.headline,
-    meta: post.date|format_datetime(pattern: 'd. MMMM yyyy', locale: 'de', timezone: false),
     datetime: post.date|date('Y-m-d', false),
+    href: path('app_blog_post', {slug: post.slug, year: post.getYear()}),
+    meta: post.date|format_datetime(pattern: 'd. MMMM yyyy', locale: 'de', timezone: false),
     picture: post.coverImage,
     teaser: post.teaser,
+    title: post.headline,
 } only %}
     {% block media %}
         {% if picture %}

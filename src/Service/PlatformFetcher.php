@@ -23,7 +23,6 @@ final class PlatformFetcher
 
     public const int MAX_PAGE_BYTES = 2_097_152;
 
-    // For the whole lookup, redirects included.
     private const float BUDGET = 5.0;
 
     private const float MIN_SLICE = 0.5;
@@ -76,7 +75,7 @@ final class PlatformFetcher
     }
 
     /**
-     * @return array{type: string, body: string}
+     * @return array{body: string, type: string}
      *
      * @throws LookupFailedException
      */
@@ -88,7 +87,7 @@ final class PlatformFetcher
     /**
      * @param list<string> $allowedTypes
      *
-     * @return array{type: string, body: string}
+     * @return array{body: string, type: string}
      *
      * @throws LookupFailedException
      */
@@ -102,11 +101,11 @@ final class PlatformFetcher
 
             try {
                 $options = [
-                    'max_redirects' => 0,
-                    'timeout' => $this->remaining($deadline),
-                    'max_duration' => $this->remaining($deadline),
                     'headers' => ['User-Agent' => self::USER_AGENT],
+                    'max_duration' => $this->remaining($deadline),
+                    'max_redirects' => 0,
                     'resolve' => [$checked['host'] => $checked['ip']],
+                    'timeout' => $this->remaining($deadline),
                 ];
 
                 if (null !== $payload) {
@@ -138,10 +137,9 @@ final class PlatformFetcher
                     throw new LookupFailedException(LookupFailure::Unreachable, sprintf('Answered %d.', $status));
                 }
 
-                return [
-                    'type' => $this->checkedType($response->getHeaders(false), $allowedTypes),
-                    'body' => $this->readAtMost($response, $maxBytes),
-                ];
+                $type = $this->checkedType($response->getHeaders(false), $allowedTypes);
+
+                return ['body' => $this->readAtMost($response, $maxBytes), 'type' => $type];
             } catch (HttpExceptionInterface $exception) {
                 throw new LookupFailedException(LookupFailure::Unreachable, $exception->getMessage(), $exception);
             }
@@ -151,7 +149,7 @@ final class PlatformFetcher
     }
 
     /**
-     * @return array{url: string, host: string, ip: string}
+     * @return array{host: string, ip: string, url: string}
      *
      * @throws LookupFailedException
      */
@@ -190,10 +188,12 @@ final class PlatformFetcher
             }
         }
 
+        // Rebuilt from the checked parts, never the string the visitor typed: every
+        // disagreement between two parsers of one address is a way around the guard.
         return [
-            'url' => 'https://'.$host.($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : ''),
             'host' => $host,
             'ip' => $addresses[0],
+            'url' => 'https://'.$host.($parts['path'] ?? '/').(isset($parts['query']) ? '?'.$parts['query'] : ''),
         ];
     }
 

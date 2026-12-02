@@ -1,5 +1,3 @@
-{# The fields do not exist while the step is closed. Expects: open, errors, old,
-   usageContexts. #}
 {% import 'partials/_icons.html.twig' as icons %}
 
 {% if open %}
@@ -41,6 +39,7 @@
         </div>
     </section>
 {% else %}
+    {# A real heading, so heading navigation finds a step to come rather than a hole. -#}
     <section id="schritt-2" class="mx-auto mt-10 max-w-3xl scroll-mt-32 px-6">
         <div class="rounded-2xl border border-dashed border-neutral-400 bg-neutral-50 p-6">
             <div class="flex items-center gap-4">

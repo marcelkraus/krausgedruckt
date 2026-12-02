@@ -1,5 +1,5 @@
-{# Embedded; with an href the heading link stretches over the card. Params: title,
-   href, meta, datetime, external. Blocks: media, body. #}
+{# Embedded; with an href the heading link stretches over the card, without one the
+   card stays inert, since a hover that lifts it promises a click. #}
 {% set has_target = href|default(null) %}
 <article class="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm{% if has_target %} relative transition-shadow hover:shadow-lg hover:shadow-neutral-200/60{% endif %}{% if class is defined and class %} {{ class }}{% endif %}">
     {% block media %}{% endblock %}

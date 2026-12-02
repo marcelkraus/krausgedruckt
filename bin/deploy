@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 #
-# Rolls the checked-out branch out. Run it on the server, inside the
-# application directory.
 # Without -e a failed `composer install` would be followed by a cache rebuild
 # against half-installed dependencies.
 set -euo pipefail
@@ -31,7 +29,7 @@ if ! grep -qE '^MAILER_DSN=.+' .env.local || grep -qE '^MAILER_DSN=null://' .env
 fi
 
 # The value that takes effect is checked, whichever file it comes from.
-for setting in CONTACT_TO CONTACT_FROM; do
+for setting in CONTACT_FROM CONTACT_TO; do
     if [ -z "$(grep -hE "^${setting}=.+" .env.local .env 2>/dev/null | head -1 | cut -d= -f2-)" ]; then
         echo "bin/deploy: neither .env.local nor .env sets ${setting}—aborting." >&2
         exit 1
@@ -53,7 +51,6 @@ dotenv_value() {
     printf '%s' "$value"
 }
 
-# True for a host only this machine or a private network reaches.
 private_host() {
     local host octet
     host=$(printf '%s' "$1" | sed -E 's#^[a-zA-Z]+://##; s#[/?#].*$##; s#^[^@]*@##' | tr '[:upper:]' '[:lower:]')
@@ -64,7 +61,7 @@ private_host() {
     while [[ "$host" == *. ]]; do
         host="${host%.}"
     done
-    if [[ "$host" != *.* ]] || [[ "$host" =~ (^|\.)(localhost|local|lan|test|internal|invalid|example|home\.arpa|ddev\.site)$ ]]; then
+    if [[ "$host" != *.* ]] || [[ "$host" =~ (^|\.)(ddev\.site|example|home\.arpa|internal|invalid|lan|local|localhost|test)$ ]]; then
         return 0
     fi
     if [[ "$host" =~ ^(0|10|127)\. ]] || [[ "$host" =~ ^(169\.254|192\.168)\. ]] || [[ "$host" =~ ^172\.(1[6-9]|2[0-9]|3[01])\. ]] || [[ "$host" =~ ^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\. ]]; then

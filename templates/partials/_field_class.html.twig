@@ -1,5 +1,5 @@
 {# The browser focus ring stays on top of the accent border, so keyboard focus is
-   never weaker than the default. Params: invalid, spaced (default true). #}
+   never weaker than the default. #}
 {#- `default` would swallow an explicit false, so the test is on defined. -#}
 {%- set base = ((spaced is defined ? spaced : true) ? 'mt-2 ' : '') ~ 'w-full rounded-lg border bg-white px-4 py-3 text-base text-neutral-900 shadow-sm transition-colors placeholder:text-neutral-500 focus:outline-2 focus:outline-offset-2 focus:outline-accent' -%}
 {%- set state = invalid|default(false)

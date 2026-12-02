@@ -2,7 +2,7 @@
 
 {# The header is reduced to a way back; the copy links to contact itself. #}
 {% set nav_items = [
-    {label: 'Zur Übersicht', route: 'app_homepage', matches: []},
+    {label: 'Zur Übersicht', matches: [], route: 'app_homepage'},
 ] %}
 
 {% block meta_robots %}<meta name="robots" content="noindex,follow">{% endblock %}
@@ -70,13 +70,13 @@
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {% for printableModel in printableModels %}
                     {% embed 'partials/_card.html.twig' with {
-                        href: printableModel.modelUrl,
-                        title: printableModel.modelName,
-                        meta: printableModel.platform,
-                        external: true,
-                        image: asset('images/advintage-landing-page/' ~ printableModel.imageName),
                         authorName: printableModel.authorName,
                         authorUrl: printableModel.authorUrl,
+                        external: true,
+                        href: printableModel.modelUrl,
+                        image: asset('images/advintage-landing-page/' ~ printableModel.imageName),
+                        meta: printableModel.platform,
+                        title: printableModel.modelName,
                     } only %}
                         {% block media %}
                             <a href="{{ href }}" tabindex="-1" aria-hidden="true">

@@ -17,14 +17,14 @@ final class ShortLinkTest extends WebTestCase
     {
         foreach (ShortLinkController::PRINT_EDITIONS as $prefix => $codes) {
             foreach ($codes as $code) {
-                $query = 'mtm_campaign='.ShortLinkController::PRINT_CAMPAIGNS[$prefix].'&mtm_medium=print&mtm_kwd='.$code;
+                $query = 'mtm_campaign='.ShortLinkController::PRINT_CAMPAIGNS[$prefix].'&mtm_kwd='.$code.'&mtm_medium=print';
 
                 yield $prefix.'-'.$code => [$prefix.'-'.$code, $query];
             }
         }
 
         foreach (ShortLinkController::SIGNATURE_MODELS as $code => $slug) {
-            yield 'sm-'.$code => ['sm-'.$code, 'mtm_campaign=signature-model&mtm_medium=print&mtm_kwd='.$slug];
+            yield 'sm-'.$code => ['sm-'.$code, 'mtm_campaign=signature-model&mtm_kwd='.$slug.'&mtm_medium=print'];
         }
     }
 
@@ -44,10 +44,10 @@ final class ShortLinkTest extends WebTestCase
     public static function countedAsProvider(): array
     {
         return [
-            'Anzeige in erftstadt aktuell' => ['/s/ad-ea2612', 'mtm_campaign=advertisement&mtm_medium=print&mtm_kwd=ea2612'],
-            'Flyer' => ['/s/fl-2612', 'mtm_campaign=flyer&mtm_medium=print&mtm_kwd=2612'],
-            'Signature-Modell' => ['/s/sm-jpjp', 'mtm_campaign=signature-model&mtm_medium=print&mtm_kwd=jurassic-print'],
-            'Visitenkarte' => ['/s/bc-2612', 'mtm_campaign=business-card&mtm_medium=print&mtm_kwd=2612'],
+            'advertisement in erftstadt aktuell' => ['/s/ad-ea2612', 'mtm_campaign=advertisement&mtm_kwd=ea2612&mtm_medium=print'],
+            'business card' => ['/s/bc-2612', 'mtm_campaign=business-card&mtm_kwd=2612&mtm_medium=print'],
+            'flyer' => ['/s/fl-2612', 'mtm_campaign=flyer&mtm_kwd=2612&mtm_medium=print'],
+            'signature model' => ['/s/sm-jpjp', 'mtm_campaign=signature-model&mtm_kwd=jurassic-print&mtm_medium=print'],
         ];
     }
 
@@ -67,18 +67,18 @@ final class ShortLinkTest extends WebTestCase
     public static function unknownSlugProvider(): array
     {
         return [
-            'Anzeige mit unbekannter Ausgabe' => ['/s/ad-ea0000'],
-            'Anzeige ohne Ausgabe' => ['/s/ad-'],
-            'Flyer mit unbekannter Auflage' => ['/s/fl-0000'],
-            'Flyer ohne Auflage' => ['/s/fl-'],
-            'Kennung mit Bindestrich' => ['/s/fl-2612-b'],
-            'Modell unter dem Slug statt dem Kürzel' => ['/s/sm-dummy-13'],
-            'Pfad hinter dem Slug' => ['/s/sm-d13/s/fl-2612'],
-            'Präfix mit unbekanntem Modell' => ['/s/sm-gibt'],
-            'unbekannt' => ['/s/gibt-es-nicht'],
-            'unbekanntes Präfix' => ['/s/xx-2612'],
-            'Visitenkarte mit unbekannter Auflage' => ['/s/bc-0000'],
-            'Visitenkarte ohne Auflage' => ['/s/bc-'],
+            'advertisement of an unknown issue' => ['/s/ad-ea0000'],
+            'advertisement without an issue' => ['/s/ad-'],
+            'business card of an unknown edition' => ['/s/bc-0000'],
+            'business card without an edition' => ['/s/bc-'],
+            'code with a hyphen' => ['/s/fl-2612-b'],
+            'flyer of an unknown edition' => ['/s/fl-0000'],
+            'flyer without an edition' => ['/s/fl-'],
+            'model under its slug instead of its code' => ['/s/sm-dummy-13'],
+            'path behind the slug' => ['/s/sm-d13/s/fl-2612'],
+            'prefix with an unknown model' => ['/s/sm-gibt'],
+            'unknown' => ['/s/gibt-es-nicht'],
+            'unknown prefix' => ['/s/xx-2612'],
         ];
     }
 
@@ -100,5 +100,14 @@ final class ShortLinkTest extends WebTestCase
         }
 
         self::assertSame(array_values(array_unique($slugs)), $slugs);
+    }
+
+    // A code holds 42 characters at 29 modules; a longer address shrinks every
+    // module of every printed code. One letter is left for a second run.
+    public function testEveryAddressFitsItsCodeWithASecondRunInTheSameMonth(): void
+    {
+        foreach (self::printedProvider() as [$slug]) {
+            self::assertLessThanOrEqual(42, \strlen('https://www.krausgedruckt.de/s/'.$slug.'b'), $slug);
+        }
     }
 }

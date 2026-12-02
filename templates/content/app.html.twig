@@ -54,16 +54,16 @@
     </section>
 
     {{ include('partials/_sibling_band.html.twig', {
-        title: 'Du möchtest auch eine App?<br>Ich baue auch Software.',
-        text: 'Der 3D-Druck-Kostenrechner ist ein Teil meines Portfolios. Unter der Marke <strong>krausgebaut</strong> baue ich Apps &amp; Websites – und kümmere mich auf Wunsch auch um die IT vor Ort.',
         href: 'https://www.krausgebaut.de',
         label: 'krausgebaut besuchen',
+        text: 'Der 3D-Druck-Kostenrechner ist ein Teil meines Portfolios. Unter der Marke <strong>krausgebaut</strong> baue ich Apps &amp; Websites – und kümmere mich auf Wunsch auch um die IT vor Ort.',
+        title: 'Du möchtest auch eine App?<br>Ich baue auch Software.',
     }, with_context: false) }}
 
     {% embed 'partials/_conversion_band.html.twig' with {
-        title: 'Jetzt kostenlos herunterladen.',
-        text: 'Verfügbar für iPhone, iPad und Mac.',
         appStoreUrlMobile: appStoreUrlMobile,
+        text: 'Verfügbar für iPhone, iPad und Mac.',
+        title: 'Jetzt kostenlos herunterladen.',
     } only %}
         {% block actions %}
             <a href="{{ appStoreUrlMobile }}"><img src="{{ asset('images/app-store-badge-mobile.svg') }}" alt="Laden im App Store" class="h-14"></a>

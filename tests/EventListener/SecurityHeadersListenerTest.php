@@ -13,11 +13,11 @@ final class SecurityHeadersListenerTest extends WebTestCase
      */
     public static function publicPaths(): iterable
     {
-        yield 'homepage' => ['/'];
         yield 'contact' => ['/kontakt'];
-        yield 'questions' => ['/haeufig-gestellte-fragen'];
+        yield 'homepage' => ['/'];
         yield 'imprint' => ['/impressum'];
         yield 'privacy' => ['/datenschutz'];
+        yield 'questions' => ['/haeufig-gestellte-fragen'];
         yield 'robots' => ['/robots.txt'];
         yield 'sitemap' => ['/sitemap.xml'];
     }

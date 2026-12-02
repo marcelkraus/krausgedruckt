@@ -50,7 +50,7 @@ final class BlogController extends AbstractController
     #[Route(
         '/blog/{year}/{slug}',
         name: 'app_blog_post',
-        requirements: ['year' => '\d{4}', 'slug' => '[a-z0-9-]+'],
+        requirements: ['slug' => '[a-z0-9-]+', 'year' => '\d{4}'],
         methods: ['GET'],
     )]
     public function post(string $year, string $slug): Response
@@ -74,14 +74,14 @@ final class BlogController extends AbstractController
     #[Route(
         '/referenzen/{year}/{slug}',
         name: 'app_reference_redirect',
-        requirements: ['year' => '\d{4}', 'slug' => '[a-z0-9-]+'],
+        requirements: ['slug' => '[a-z0-9-]+', 'year' => '\d{4}'],
         methods: ['GET'],
     )]
     public function reference(string $year, string $slug): RedirectResponse
     {
         return $this->redirectToRoute(
             'app_blog_post',
-            ['year' => $year, 'slug' => $slug],
+            ['slug' => $slug, 'year' => $year],
             Response::HTTP_MOVED_PERMANENTLY,
         );
     }

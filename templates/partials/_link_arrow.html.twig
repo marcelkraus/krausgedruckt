@@ -1,5 +1,4 @@
-{# Params: href, label, icon ('arrow' or 'external'), external, back, tone ('accent',
-   'muted' or 'dark'—muted is 2.5:1 on a dark ground), class. #}
+{# The tone names the ground: `muted` measures 2.5:1 on a dark one, where it disappears. #}
 {%- import 'partials/_icons.html.twig' as icons -%}
 {%- set base = 'group inline-flex items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.15em] transition-colors' -%}
 {%- set tone = tone|default('accent') -%}

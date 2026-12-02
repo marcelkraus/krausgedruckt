@@ -17,13 +17,13 @@ final class BlogTest extends WebTestCase
         self::assertResponseHeaderSame('Content-Type', 'application/atom+xml; charset=UTF-8');
 
         $document = new \DOMDocument();
-        self::assertTrue($document->loadXML((string) $client->getResponse()->getContent()), 'Der Feed ist kein gültiges XML.');
+        self::assertTrue($document->loadXML((string) $client->getResponse()->getContent()), 'The feed is no valid XML.');
 
         $contents = $document->getElementsByTagName('content');
         self::assertSame(1, $contents->length);
 
         $entry = (string) $contents->item(0)?->textContent;
-        self::assertSame(5, substr_count($entry, '<img'), 'Titelbild, Bild oder Galerie fehlen im Feed.');
+        self::assertSame(5, substr_count($entry, '<img'), 'The cover, a picture or the gallery is missing from the feed.');
         self::assertStringContainsString('<blockquote>', $entry);
         // Escaped twice: once for the XML, once for the HTML inside it.
         self::assertStringContainsString('<dt>Farbe &lt;b&gt;</dt>', $entry);
@@ -41,7 +41,7 @@ final class BlogTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         $client->request('GET', '/blog/2025/jeder-block-einmal');
-        self::assertResponseStatusCodeSame(404, 'Der Beitrag antwortet unter einem fremden Jahr.');
+        self::assertResponseStatusCodeSame(404, 'The post answers under a year not its own.');
     }
 
     public function testAYearOnItsOwnIsNotAPage(): void

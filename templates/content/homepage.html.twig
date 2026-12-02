@@ -107,8 +107,8 @@
                     {# Between sm and lg the grid holds two, so the third card is hidden there. #}
                     {% for post in posts %}
                         {{ include('partials/_post_card.html.twig', {
-                            post: post,
                             class: loop.index > 2 ? 'sm:hidden lg:flex' : '',
+                            post: post,
                         }, with_context: false) }}
                     {% endfor %}
                 </div>
@@ -125,10 +125,10 @@
 
     {{ include('partials/_conversion_band.html.twig', {
         eyebrow: 'Modell drucken',
-        title: 'Du hast ein fertiges Modell gefunden?',
-        text: 'Nutze das Formular: Füge die Adresse der Printables-Detailseite ein, wähle deine gewünschten Eigenschaften und du bekommst innerhalb weniger Stunden dein persönliches Angebot.',
-        label: 'Modell drucken',
         href: path('app_print_order'),
+        label: 'Modell drucken',
+        text: 'Nutze das Formular: Füge die Adresse der Printables-Detailseite ein, wähle deine gewünschten Eigenschaften und du bekommst innerhalb weniger Stunden dein persönliches Angebot.',
+        title: 'Du hast ein fertiges Modell gefunden?',
         tone: 'plain',
     }, with_context: false) }}
 
@@ -141,9 +141,9 @@
 
             <ol class="mt-12 grid gap-10 md:grid-cols-3">
                 {% set steps = [
-                    {no: '01', title: 'Du hast die Idee.', text: 'Ob fertiges Modell, grobe Skizze oder nur eine erste Vorstellung.', note: 'Sprich mich an – ich helfe.'},
-                    {no: '02', title: 'Ich drucke.', text: 'Ob ein oder hundert Stück. Auf Wunsch farbig, aber immer maßhaltig.', note: 'In Tagen – nicht Wochen.'},
-                    {no: '03', title: 'Du hältst es in der Hand.', text: 'Deine Idee ist nun Realität. Ob Geschenk, Ersatzteil, Werkzeug oder Gadget.', note: 'Gedacht, gemacht – passt!'},
+                    {no: '01', note: 'Sprich mich an – ich helfe.', text: 'Ob fertiges Modell, grobe Skizze oder nur eine erste Vorstellung.', title: 'Du hast die Idee.'},
+                    {no: '02', note: 'In Tagen – nicht Wochen.', text: 'Ob ein oder hundert Stück. Auf Wunsch farbig, aber immer maßhaltig.', title: 'Ich drucke.'},
+                    {no: '03', note: 'Gedacht, gemacht – passt!', text: 'Deine Idee ist nun Realität. Ob Geschenk, Ersatzteil, Werkzeug oder Gadget.', title: 'Du hältst es in der Hand.'},
                 ] %}
                 {% for step in steps %}
                     <li class="border-t-2 border-white/25 pt-5">
@@ -178,17 +178,17 @@
 
         <ul class="mt-14 grid gap-6 sm:grid-cols-3">
             {% set team = [
-                {name: 'Marcel', role: 'Inhaber', image: 'images/marcel.jpg', alt: 'Marcel Kraus'},
-                {name: 'Manuela', role: 'Produkttesterin', image: 'images/manuela.jpg', alt: 'Manuela Kraus'},
-                {name: 'Lucky', role: 'Gute Seele', image: 'images/lucky.jpg', alt: 'Prinz Lukas von Plüsch'},
+                {alt: 'Marcel Kraus', image: 'images/marcel.jpg', name: 'Marcel', role: 'Inhaber'},
+                {alt: 'Manuela Kraus', image: 'images/manuela.jpg', name: 'Manuela', role: 'Produkttesterin'},
+                {alt: 'Prinz Lukas von Plüsch', image: 'images/lucky.jpg', name: 'Lucky', role: 'Gute Seele'},
             ] %}
             {% for member in team %}
                 <li>
                     {% embed 'partials/_card.html.twig' with {
-                        title: member.name,
-                        image: asset(member.image),
                         alt: member.alt,
+                        image: asset(member.image),
                         role: member.role,
+                        title: member.name,
                     } only %}
                         {% block media %}
                             <img class="aspect-square w-full object-cover" src="{{ image }}" alt="{{ alt }}" loading="lazy">
@@ -203,13 +203,13 @@
         </ul>
     </section>
 
-    {{ include('partials/_conversion_band.html.twig', {title: 'Und jetzt deins?', text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten. Ich melde mich mit einer Einschätzung zurück.'}, with_context: false) }}
+    {{ include('partials/_conversion_band.html.twig', {text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten. Ich melde mich mit einer Einschätzung zurück.', title: 'Und jetzt deins?'}, with_context: false) }}
 
     {{ include('partials/_sibling_band.html.twig', {
-        title: 'Deine Idee soll auch digital laufen?<br>Software baue ich auch.',
-        text: 'Neben dem 3D-Druck biete ich mit <strong>krausgebaut</strong> auch Internet- &amp; IT-Dienstleistungen aus Erftstadt bei Köln an.',
         href: 'https://www.krausgebaut.de',
         label: 'krausgebaut besuchen',
+        text: 'Neben dem 3D-Druck biete ich mit <strong>krausgebaut</strong> auch Internet- &amp; IT-Dienstleistungen aus Erftstadt bei Köln an.',
+        title: 'Deine Idee soll auch digital laufen?<br>Software baue ich auch.',
     }, with_context: false) }}
 
 {% endblock %}

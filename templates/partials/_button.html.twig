@@ -1,5 +1,3 @@
-{# Params: href, label, icon (overrides the default arrow or off-site icon),
-   external, class. #}
 {% import 'partials/_icons.html.twig' as icons %}
 {% set icon = icon|default(external|default(false) ? 'external' : 'arrow') %}
 <a href="{{ href }}" class="{{ include('partials/_button_class.html.twig', {}, with_context: false) }} {{ class|default('') }}"{% if external|default(false) %} target="_blank" rel="noopener"{% endif %}>

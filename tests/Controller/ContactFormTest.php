@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use App\Tests\Double\FailingMailer;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -15,11 +16,11 @@ final class ContactFormTest extends WebTestCase
     public static function invalidSubmissionProvider(): array
     {
         return [
-            'leerer Name' => [['name' => ''], 'Bitte sag mir, wie du heißt.'],
-            'leere E-Mail-Adresse' => [['email' => ''], 'Ohne E-Mail-Adresse'],
-            'unsinnige E-Mail-Adresse' => [['email' => 'keine-adresse'], 'sieht nicht gültig aus'],
-            'leere Nachricht' => [['message' => ''], 'Erzähl mir kurz, worum es geht.'],
-            'zu kurze Nachricht' => [['message' => 'Hallo'], 'etwas ausführlicher'],
+            'empty mail address' => [['email' => ''], 'Ohne E-Mail-Adresse'],
+            'empty message' => [['message' => ''], 'Erzähl mir kurz, worum es geht.'],
+            'empty name' => [['name' => ''], 'Bitte sag mir, wie du heißt.'],
+            'message too short' => [['message' => 'Hallo'], 'etwas ausführlicher'],
+            'nonsensical mail address' => [['email' => 'keine-adresse'], 'sieht nicht gültig aus'],
         ];
     }
 
@@ -56,6 +57,19 @@ final class ContactFormTest extends WebTestCase
         self::assertSelectorNotExists('form[action="/kontakt"]');
     }
 
+    public function testAFailingTransportIsToldToTheVisitorRatherThanAnswered500(): void
+    {
+        $client = static::createClient();
+        // Without it the replaced mailer would be gone by the second request.
+        $client->disableReboot();
+        static::getContainer()->set('mailer.mailer', new FailingMailer());
+
+        $client->request('POST', '/kontakt', $this->payload($client));
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('body', 'konnte gerade nicht zugestellt werden');
+    }
+
     public function testDiscountCodeIsPrefilledFromTheQueryString(): void
     {
         $client = static::createClient();
@@ -78,7 +92,7 @@ final class ContactFormTest extends WebTestCase
     {
         $client = static::createClient();
         $payload = $this->payload($client);
-        $payload['ts_sig'] = 'gefälscht';
+        $payload['ts_sig'] = 'tampered';
 
         $client->request('POST', '/kontakt', $payload);
 

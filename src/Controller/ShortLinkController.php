@@ -10,9 +10,10 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ShortLinkController extends AbstractController
 {
+    // A code holds 42 characters at 29 modules, so every address stays within 42;
+    // each one beyond pushes the code to 33 modules and shrinks every module.
+
     /**
-     * Prefix => campaign.
-     *
      * @var array<string, string>
      */
     public const PRINT_CAMPAIGNS = [
@@ -23,8 +24,6 @@ final class ShortLinkController extends AbstractController
     ];
 
     /**
-     * Prefix => codes in print.
-     *
      * @var array<string, list<string>>
      */
     public const PRINT_EDITIONS = [
@@ -34,8 +33,6 @@ final class ShortLinkController extends AbstractController
     ];
 
     /**
-     * Code => slug of a signature model in print.
-     *
      * @var array<string, string>
      */
     public const SIGNATURE_MODELS = [
@@ -52,7 +49,7 @@ final class ShortLinkController extends AbstractController
         $query = $this->countedAs($slug);
 
         if (null === $query) {
-            throw $this->createNotFoundException(sprintf('Short link "%s" not found.', $slug));
+            throw $this->createNotFoundException(sprintf('Short link “%s” not found.', $slug));
         }
 
         return $this->redirectToRoute('app_homepage', $query);
@@ -70,16 +67,16 @@ final class ShortLinkController extends AbstractController
         }
 
         [$prefix, $code] = $parts;
-        $query = ['mtm_campaign' => self::PRINT_CAMPAIGNS[$prefix], 'mtm_medium' => 'print'];
+        $campaign = self::PRINT_CAMPAIGNS[$prefix];
 
         if ('sm' === $prefix) {
-            return isset(self::SIGNATURE_MODELS[$code]) ? $query + ['mtm_kwd' => self::SIGNATURE_MODELS[$code]] : null;
+            return isset(self::SIGNATURE_MODELS[$code]) ? ['mtm_campaign' => $campaign, 'mtm_kwd' => self::SIGNATURE_MODELS[$code], 'mtm_medium' => 'print'] : null;
         }
 
         if (!\in_array($code, self::PRINT_EDITIONS[$prefix] ?? [], true)) {
             return null;
         }
 
-        return $query + ['mtm_kwd' => $code];
+        return ['mtm_campaign' => $campaign, 'mtm_kwd' => $code, 'mtm_medium' => 'print'];
     }
 }

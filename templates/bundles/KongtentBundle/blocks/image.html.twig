@@ -1,4 +1,5 @@
-{# Width and height come from the payload, so the text does not jump. #}
+{# Width and height come from the payload, so the text does not jump. `sizes`
+   states the blog column; without it a browser loads a picture for the whole window. #}
 <figure class="not-prose my-8">
     <img class="w-full rounded-2xl shadow-sm" src="{{ block.picture.getUrl() }}"{% if block.picture.getSourceSet() %} srcset="{{ block.picture.getSourceSet() }}" sizes="(min-width: 51rem) 48rem, calc(100vw - 3rem)"{% endif %} width="{{ block.picture.getWidth() }}" height="{{ block.picture.getHeight() }}" alt="{{ block.picture.alternativeText }}" loading="lazy" decoding="async">
     {% if block.picture.caption or block.picture.credit %}

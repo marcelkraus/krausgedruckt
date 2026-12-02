@@ -19,11 +19,11 @@ final class FilledButtonTest extends WebTestCase
      */
     public static function pages(): iterable
     {
-        yield 'homepage' => ['/'];
-        yield 'contact' => ['/kontakt'];
-        yield 'faq' => ['/haeufig-gestellte-fragen'];
         yield 'advintage' => ['/advintage'];
         yield 'blog' => ['/blog'];
+        yield 'contact' => ['/kontakt'];
+        yield 'faq' => ['/haeufig-gestellte-fragen'];
+        yield 'homepage' => ['/'];
     }
 
     #[DataProvider('pages')]

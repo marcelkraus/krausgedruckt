@@ -58,16 +58,15 @@
 <body class="min-h-screen bg-white font-sans text-neutral-600 antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-neutral-900 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider focus:text-white">Zum Inhalt springen</a>
 
-    {# A page may narrow the list by setting `nav_items` at its top level. #}
     {% set nav_items = nav_items|default([
-        {label: 'Blog', route: 'app_blog', matches: ['app_blog', 'app_blog_post']},
-        {label: 'Modell drucken', route: 'app_print_order', matches: ['app_print_order']},
-        {label: 'App', route: 'app_app', matches: ['app_app']},
-        {label: 'FAQ', route: 'app_faq', matches: ['app_faq']},
+        {label: 'Blog', matches: ['app_blog', 'app_blog_post'], route: 'app_blog'},
+        {label: 'Modell drucken', matches: ['app_print_order'], route: 'app_print_order'},
+        {label: 'App', matches: ['app_app'], route: 'app_app'},
+        {label: 'FAQ', matches: ['app_faq'], route: 'app_faq'},
     ]) %}
     {% set current_route = app.request.attributes.get('_route') %}
 
-    {# A fixed first column from lg gives both siblings the same navigation edge. #}
+    {# A fixed first column from lg gives this site and krausgebaut the same navigation edge. #}
     <header class="fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white/90 backdrop-blur-sm">
         <div class="mx-auto grid h-20 max-w-6xl grid-cols-[auto_1fr_auto] lg:grid-cols-[10rem_1fr_auto] items-center gap-6 px-6 lg:px-8">
             <a href="{{ path('app_homepage') }}" class="inline-flex items-center" aria-label="Startseite">
@@ -181,7 +180,6 @@
                     link.addEventListener('click', () => setOpen(false));
                 });
 
-                // A tap next to the open menu closes it.
                 document.addEventListener('click', (event) => {
                     if (menu.classList.contains('hidden')) {
                         return;

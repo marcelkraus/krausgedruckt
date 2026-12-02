@@ -121,8 +121,8 @@ final class DefaultController extends AbstractController
             return $this->renderContactErrors($request, $errors);
         }
 
-        // Per IP, so a scraped token cannot be replayed into a flood.
-
+        // Per IP, so a scraped token cannot be replayed into a flood. Behind the
+        // host's proxy the client IP is still the visitor's, measured.
         if (false === $this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted()) {
             return $this->renderContactErrors($request, [
                 'form' => 'Es sind zu viele Nachrichten eingegangen. Bitte versuche es später noch einmal.',
@@ -146,6 +146,8 @@ final class DefaultController extends AbstractController
                     ])
             );
         } catch (TransportExceptionInterface) {
+            // Uncaught, the host's Apache would answer with a bare 500 and the
+            // inquiry would be lost without a word.
             return $this->renderContactErrors($request, [
                 'form' => 'Die Nachricht konnte gerade nicht zugestellt werden. Bitte versuche es später noch einmal oder schreibe mir per E-Mail.',
             ]);
@@ -221,6 +223,9 @@ final class DefaultController extends AbstractController
     {
         $sitemap = $this->generateUrl('app_sitemap', [], UrlGeneratorInterface::ABSOLUTE_URL);
 
+        // The routes whose Location holds a contact address, so a crawler never
+        // carries it into a corpus. `/bewerten` stays fetchable: it leads to a
+        // public Google address.
         $disallowed = [
             '/kontakt-per-email',
             '/kontakt-per-whats-app',
@@ -243,19 +248,19 @@ final class DefaultController extends AbstractController
     {
         // The landing page is reached through its own link only.
         $locations = [
+            [$this->generateUrl('app_app', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.6'],
+            [$this->generateUrl('app_blog', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.8'],
+            [$this->generateUrl('app_contact', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.6'],
+            [$this->generateUrl('app_faq', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.8'],
             [$this->generateUrl('app_homepage', [], UrlGeneratorInterface::ABSOLUTE_URL), '1.0'],
             [$this->generateUrl('app_print_order', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.9'],
-            [$this->generateUrl('app_blog', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.8'],
-            [$this->generateUrl('app_faq', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.8'],
-            [$this->generateUrl('app_app', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.6'],
-            [$this->generateUrl('app_contact', [], UrlGeneratorInterface::ABSOLUTE_URL), '0.6'],
         ];
 
         foreach ($kongtent->all() as $post) {
             $locations[] = [
                 $this->generateUrl(
                     'app_blog_post',
-                    ['year' => $post->getYear(), 'slug' => $post->slug],
+                    ['slug' => $post->slug, 'year' => $post->getYear()],
                     UrlGeneratorInterface::ABSOLUTE_URL
                 ),
                 '0.7',
@@ -290,7 +295,8 @@ final class DefaultController extends AbstractController
         ]);
     }
 
-    // A heading without an answer and whatever precedes the first heading drop out.
+    // The questions are one content in kongtent, kept unlisted there so that the
+    // blog, the feed and the sitemap never see it.
     #[Route('/haeufig-gestellte-fragen', name: 'app_faq', methods: ['GET'])]
     public function faq(Client $kongtent): Response
     {
@@ -300,19 +306,19 @@ final class DefaultController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        /** @var list<array{question: HeadingBlock, answer: list<Block>}> $entries */
+        /** @var list<array{answer: list<Block>, question: HeadingBlock}> $entries */
         $entries = [];
         foreach ($page->blocks as $block) {
             if ($block instanceof HeadingBlock) {
-                $entries[] = ['question' => $block, 'answer' => []];
+                $entries[] = ['answer' => [], 'question' => $block];
             } elseif ([] !== $entries) {
                 $entries[\count($entries) - 1]['answer'][] = $block;
             }
         }
 
         return $this->render('content/faq.html.twig', [
-            'page' => $page,
             'faqEntries' => array_values(array_filter($entries, static fn (array $entry): bool => [] !== $entry['answer'])),
+            'page' => $page,
         ]);
     }
 

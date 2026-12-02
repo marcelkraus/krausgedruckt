@@ -23,11 +23,11 @@ final class SoleLinkExtensionTest extends TestCase
 
         foreach ([
             '<p><a href="/kontakt">Kontakt</a></p>',
-            '<p><a href="https://www.krausgedruckt.de/kontakt">Kontakt</a></p>',
-            '<p><a href="https://krausgedruckt.de/kontakt">Kontakt</a></p>',
-            '<p>Siehe <a href="https://example.com">hier</a></p>',
             '<p><a href="https://example.com"><strong>fett</strong></a></p>',
+            '<p><a href="https://krausgedruckt.de/kontakt">Kontakt</a></p>',
+            '<p><a href="https://www.krausgedruckt.de/kontakt">Kontakt</a></p>',
             '<p>Kein Link</p>',
+            '<p>Siehe <a href="https://example.com">hier</a></p>',
         ] as $html) {
             self::assertNull($extension->soleExternalLink($html, 'www.krausgedruckt.de'), $html);
         }

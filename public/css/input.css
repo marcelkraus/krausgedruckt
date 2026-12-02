@@ -1,4 +1,5 @@
-/* source(none): only the templates may produce utilities. */
+/* source(none): only the templates may produce utilities. They are read as text,
+   so a class composed in Twig, `bg-{{ tone }}`, is never built. */
 @import "tailwindcss" source(none);
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
@@ -29,27 +30,35 @@
 }
 
 @theme {
-    --font-sans: "Aller", ui-sans-serif, system-ui, sans-serif;
     --font-display: "Aller", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --font-sans: "Aller", ui-sans-serif, system-ui, sans-serif;
 
     /* Papaya is light: 3.60:1 as type on white, where the on-light step takes over.
        The filled hover lightens; darkening drops the label to 3.43:1. */
     --color-accent: var(--color-orange-600);
-    --color-accent-on-light: var(--color-orange-700);
-    --color-accent-on-dark: var(--color-orange-600);
     --color-accent-hover: var(--color-orange-500);
+    --color-accent-on-dark: var(--color-orange-600);
+    --color-accent-on-light: var(--color-orange-700);
     --color-accent-on-light-hover: var(--color-orange-800);
 
-    --color-surface-warm: var(--color-orange-50);
-
-    --color-brand-marcelkraus: var(--color-purple-700);
-    --color-brand-krausgebaut: var(--color-cyan-800);
-    --color-brand-krausgebaut-hover: var(--color-cyan-900);
     /* Purple (2.54:1) and petrol (2.74:1) miss on the footer; their markers take the
        brighter step. */
-    --color-brand-marcelkraus-on-dark: var(--color-purple-400);
+    --color-brand-krausgebaut: var(--color-cyan-800);
+    --color-brand-krausgebaut-hover: var(--color-cyan-900);
     --color-brand-krausgebaut-on-dark: var(--color-cyan-600);
+    --color-brand-marcelkraus: var(--color-purple-700);
+    --color-brand-marcelkraus-on-dark: var(--color-purple-400);
+
+    /* Red, not the accent: an orange error would read as an orange heading. error
+       4.77:1 on white, error-on-surface 5.87:1 on the panel, error-border 3.48:1 on
+       the panel. */
+    --color-error: var(--color-red-600);
+    --color-error-border: var(--color-red-500);
+    --color-error-on-surface: var(--color-red-700);
+    --color-error-surface: var(--color-red-50);
+
+    --color-surface-warm: var(--color-orange-50);
 
     --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
@@ -63,13 +72,6 @@
             transform: translateY(0);
         }
     }
-    /* error 4.77:1 on white, error-on-surface 5.87:1 on the panel, error-border
-       3.48:1 on the panel. */
-    --color-error: var(--color-red-600);
-    --color-error-surface: var(--color-red-50);
-    --color-error-on-surface: var(--color-red-700);
-    --color-error-border: var(--color-red-500);
-
 }
 
 /* Converted kongtent markup outside `prose` carries `data-generated`. */

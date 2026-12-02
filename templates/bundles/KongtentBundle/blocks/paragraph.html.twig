@@ -1,11 +1,10 @@
-{# A paragraph that is one external link and nothing else is set as an arrow link. #}
 {% set link = block.html|sole_external_link(app.request.host) %}
 {% if link %}
     <p class="not-prose my-6">{{ include('partials/_link_arrow.html.twig', {
-        href: link.href,
-        label: link.label,
-        icon: 'external',
         external: true,
+        href: link.href,
+        icon: 'external',
+        label: link.label,
     }, with_context: false) }}</p>
 {% else %}
     {{ block.html|raw }}

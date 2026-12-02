@@ -17,12 +17,15 @@ final class SecurityHeadersListener
             return;
         }
 
+        // No Content-Security-Policy: every script is inline, and a policy that
+        // allows `unsafe-inline` protects nothing.
         $headers = $event->getResponse()->headers;
-        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'DENY');
 
-        // Over plain HTTP a browser ignores it, so it is not sent there.
+        // The host adds none, measured. Over plain HTTP a browser ignores it, so
+        // it is not sent there.
         if ($event->getRequest()->isSecure()) {
             $headers->set('Strict-Transport-Security', 'max-age=31536000');
         }

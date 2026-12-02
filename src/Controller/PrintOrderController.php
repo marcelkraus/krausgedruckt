@@ -29,7 +29,8 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
  * Every request that reaches outwards passes a limiter, whichever way in;
- * otherwise the route is an amplifier.
+ * otherwise the route is an amplifier. Behind the host's proxy the client IP is
+ * still the visitor's, measured.
  */
 final class PrintOrderController extends AbstractController
 {
@@ -111,8 +112,8 @@ final class PrintOrderController extends AbstractController
         }
 
         $response = new Response($image['body'], Response::HTTP_OK, [
-            'Content-Type' => $image['type'],
             'Content-Disposition' => 'inline',
+            'Content-Type' => $image['type'],
         ]);
         $response->setPublic();
         $response->setMaxAge(86400);
@@ -199,6 +200,8 @@ final class PrintOrderController extends AbstractController
         try {
             $this->send($order, $this->look($request, $order->url)[0]);
         } catch (TransportExceptionInterface) {
+            // Uncaught, the host's Apache would answer with a bare 500 and the
+            // inquiry would be lost without a word.
             return $this->renderErrors($request, [
                 'form' => 'Die Anfrage konnte gerade nicht zugestellt werden. Bitte versuche es später noch einmal oder schreibe mir per E-Mail.',
             ]);
@@ -241,6 +244,7 @@ final class PrintOrderController extends AbstractController
             (new TemplatedEmail())
                 ->from(new Address($this->contactFrom, 'krausgedruckt von Marcel Kraus'))
                 ->to($order->email)
+                // Its closing line invites a reply, so the reply reaches the workshop.
                 ->replyTo(new Address($this->contactTo))
                 ->subject('Deine Anfrage ist bei mir angekommen')
                 ->textTemplate('content/print-order-confirmation.txt.twig')

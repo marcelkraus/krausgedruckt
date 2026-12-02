@@ -7,6 +7,7 @@ namespace App\Tests\Controller;
 use App\Dto\UsageContext;
 use App\Service\PlatformFetcher;
 use App\Service\SignedTimestamp;
+use App\Tests\Double\FailingMailer;
 use App\Tests\Double\FixedHostResolver;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -307,6 +308,20 @@ final class PrintOrderTest extends WebTestCase
         $client->request('POST', self::PATH, $payload);
         self::assertResponseRedirects(self::PATH);
         self::assertEmailCount(2);
+    }
+
+    public function testAFailingTransportIsToldToTheVisitorRatherThanAnswered500(): void
+    {
+        $client = static::createClient();
+        // Without it the replaced mailer would be gone by the second request.
+        $client->disableReboot();
+        $this->replaceFetcher($this->recordedAnswer());
+        static::getContainer()->set('mailer.mailer', new FailingMailer());
+
+        $crawler = $client->request('POST', self::PATH, $this->validPayload($client));
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('konnte gerade nicht zugestellt werden', $crawler->filter('main')->text());
     }
 
     public function testAnInquiryBeyondTheLimitIsRefusedWithoutSending(): void

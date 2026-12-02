@@ -1,5 +1,5 @@
 {# The paragraph under the button is the inquiry's legal footing; its conditional
-   keeps the inquiry from becoming a contract. Expects: open, errors, old. #}
+   keeps the inquiry from becoming a contract. #}
 {% import 'partials/_icons.html.twig' as icons %}
 
 {% if open %}
@@ -35,6 +35,7 @@
         <p class="mt-5 text-sm leading-relaxed text-neutral-600">Gibst du dein persönliches Angebot nach Erhalt frei, beauftragst du mich damit, das hier angegebene Modell für dich herunterzuladen, zu drucken und danach wieder zu löschen. Es gilt meine <a class="font-semibold text-accent-on-light transition-colors hover:text-accent-on-light-hover" href="{{ path('app_data_privacy') }}">Datenschutzerklärung</a>.</p>
     </section>
 {% else %}
+    {# A real heading, so heading navigation finds a step to come rather than a hole. -#}
     <section id="schritt-3" class="mx-auto mt-6 mb-20 max-w-3xl scroll-mt-32 px-6">
         <div class="rounded-2xl border border-dashed border-neutral-400 bg-neutral-50 p-6">
             <div class="flex items-center gap-4">

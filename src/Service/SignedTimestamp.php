@@ -21,13 +21,13 @@ final class SignedTimestamp
     }
 
     /**
-     * @return array{timestamp: string, signature: string}
+     * @return array{signature: string, timestamp: string}
      */
     private function issue(): array
     {
         $timestamp = (string) time();
 
-        return ['timestamp' => $timestamp, 'signature' => $this->sign($timestamp)];
+        return ['signature' => $this->sign($timestamp), 'timestamp' => $timestamp];
     }
 
     public function state(string $timestamp, string $signature): TimestampState
@@ -50,7 +50,7 @@ final class SignedTimestamp
     }
 
     /**
-     * @return array{timestamp: string, signature: string}
+     * @return array{signature: string, timestamp: string}
      */
     public function reissueOrKeep(string $timestamp, string $signature): array
     {
@@ -58,7 +58,7 @@ final class SignedTimestamp
             && hash_equals($this->sign($timestamp), $signature)
             && time() - (int) $timestamp <= self::LIFETIME
         ) {
-            return ['timestamp' => $timestamp, 'signature' => $signature];
+            return ['signature' => $signature, 'timestamp' => $timestamp];
         }
 
         return $this->issue();

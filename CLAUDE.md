@@ -1,26 +1,25 @@
 # krausgedruckt
 
-Business website for **krausgedruckt**, Marcel Kraus's 3D printing (https://www.krausgedruckt.de): the services, the blog, the FAQ, a contact form and the print-order assistant. German only, German URLs. The blog and the FAQ come from kongtent; everything else is markup or JSON. No database.
+The business website of krausgedruckt, Marcel Kraus's 3D printing, at https://www.krausgedruckt.de: the services, the blog, the FAQ, a contact form and the print-order assistant. German only, German URLs.
 
-## Rules
+@CODING_STANDARDS.md
 
-* **Marcel speaks in the first person and addresses the customer as “du”.** In the FAQ the customer speaks too, so “ich” and “du” change sides between a question and its answer.
-* **Forms are hand-written**, the contact form and the assistant alike, on the mechanism in `../../docs/WEB_STACK.md`; `symfony/form` is not installed.
-* **Outbound targets and the minimum order value are parameters in `config/services.yaml`.** The FAQ in kongtent states the minimum order value as text and follows a change by hand.
-* **A printed piece answers under `/s/<prefix>-<code>`** and leads to the homepage; the scheme is in `../../docs/WORKSPACE.md` › Short links, this site's codes in `ShortLinkController`.
-* **The test suite never reaches the network**: kongtent answers from `tests/fixtures/kongtent/`, `PlatformFetcher` from an empty `MockHttpClient`. Pure logic gets a plain `TestCase`; a test spanning two requests calls `disableReboot()`.
-* **ddev runs Apache**, so `public/.htaccess` is exercised locally.
+Local development runs under ddev: PHP, Composer and npm run through `ddev exec`, and a file changed on the host reaches the container with a delay that `ddev mutagen sync` waits out.
 
-## Documents
+A push to `main` runs the quality gates and, once they pass, rolls the site out; a pull request runs the gates alone.
 
-| # | Document | Read before |
-| --- | --- | --- |
-| 1 | `docs/DESIGN.md` | touching a template, a partial, the navigation, the stylesheet, the logo, the sharing image or the head data |
-| 2 | `docs/BLOG_AND_FAQ.md` | touching the blog, the FAQ, a block template override or the feed |
-| 3 | `docs/PRINT_ORDER.md` | touching `/modell-drucken`, a model reader, its mails or a landing page |
-| 4 | `docs/CONTACT_FORM.md` | touching the contact form |
-| 5 | `docs/DEPLOYMENT.md` | touching the server, the mail or a parameter |
+An idea not yet picked up goes into `.scratch/idea-workshop.md`.
 
 ## Agent skills
 
-Issues and specs live as local markdown files under `.scratch/` (`docs/agents/issue-tracker.md`). Triage uses the five canonical roles (`docs/agents/triage-labels.md`). Domain docs are single-context: one `GLOSSARY.md` and `docs/adr/` at the repository root (`docs/agents/domain.md`).
+### Issue tracker
+
+Issues and specs live as local markdown files under `.scratch/`; none of them go to GitHub. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical roles, each label equal to its name. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repository root. See `docs/agents/domain.md`.

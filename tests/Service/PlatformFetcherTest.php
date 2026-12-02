@@ -17,17 +17,17 @@ final class PlatformFetcherTest extends TestCase
 {
     public static function refusedAddresses(): iterable
     {
+        yield 'a file address' => ['file:///etc/passwd'];
+        yield 'a host that only looks like one' => ['https://evil-printables.com/model/1'];
         yield 'a host we do not read' => ['https://cults3d.com/en/3d-model/tool/clip'];
+        yield 'a leading dot' => ['https://.printables.com/model/1'];
+        yield 'a platform name in the path' => ['https://example.com/printables.com/model/1'];
         yield 'a platform we do not read either' => ['https://makerworld.com/en/models/1'];
         yield 'a platform whose pages carry no model data' => ['https://www.thingiverse.com/thing:4711'];
-        yield 'a host that only looks like one' => ['https://evil-printables.com/model/1'];
-        yield 'a platform name in the path' => ['https://example.com/printables.com/model/1'];
-        yield 'a leading dot' => ['https://.printables.com/model/1'];
-        yield 'plain http' => ['http://www.printables.com/model/1'];
         yield 'a port of its own' => ['https://www.printables.com:22/model/1'];
         yield 'credentials in the authority' => ['https://user:secret@www.printables.com/model/1'];
-        yield 'a file address' => ['file:///etc/passwd'];
         yield 'no scheme at all' => ['www.printables.com/model/1'];
+        yield 'plain http' => ['http://www.printables.com/model/1'];
     }
 
     #[DataProvider('refusedAddresses')]
@@ -40,12 +40,12 @@ final class PlatformFetcherTest extends TestCase
 
     public static function reservedAddresses(): iterable
     {
+        yield 'IPv6 loopback' => ['::1'];
+        yield 'IPv6 unique local' => ['fd00::1'];
+        yield 'link local' => ['169.254.169.254'];
         yield 'loopback' => ['127.0.0.1'];
         yield 'private class A' => ['10.0.0.1'];
         yield 'private class C' => ['192.168.1.1'];
-        yield 'link local' => ['169.254.169.254'];
-        yield 'IPv6 loopback' => ['::1'];
-        yield 'IPv6 unique local' => ['fd00::1'];
     }
 
     #[DataProvider('reservedAddresses')]
@@ -73,7 +73,7 @@ final class PlatformFetcherTest extends TestCase
         $seen = [];
 
         $client = new MockHttpClient(static function (string $method, string $url, array $options) use (&$seen): MockResponse {
-            $seen = ['method' => $method, 'url' => $url, 'options' => $options];
+            $seen = ['method' => $method, 'options' => $options, 'url' => $url];
 
             return new MockResponse('<html></html>', ['response_headers' => ['content-type' => 'text/html']]);
         });
@@ -155,7 +155,7 @@ final class PlatformFetcherTest extends TestCase
     {
         $fetcher = $this->fetcher([
             new MockResponse(str_repeat('a', PlatformFetcher::MAX_PAGE_BYTES + 1), [
-                'response_headers' => ['content-type' => 'text/html', 'content-length' => '10'],
+                'response_headers' => ['content-length' => '10', 'content-type' => 'text/html'],
             ]),
         ]);
 
@@ -192,7 +192,7 @@ final class PlatformFetcherTest extends TestCase
         $seen = [];
 
         $client = new MockHttpClient(static function (string $method, string $url, array $options) use (&$seen): MockResponse {
-            $seen = ['method' => $method, 'url' => $url, 'options' => $options];
+            $seen = ['method' => $method, 'options' => $options, 'url' => $url];
 
             return new MockResponse('{"data":{}}', ['response_headers' => ['content-type' => 'application/json']]);
         });
