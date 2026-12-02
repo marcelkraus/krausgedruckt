@@ -49,7 +49,7 @@ final class ModelLookup
             imageUrl: $preview->imageUrl,
             url: $preview->url,
             platform: $preview->platform,
-            license: $preview->license !== null ? $this->shorten($preview->license, self::MAX_TITLE_LENGTH) : null,
+            license: null !== $preview->license ? $this->shorten($preview->license, self::MAX_TITLE_LENGTH) : null,
         );
     }
 

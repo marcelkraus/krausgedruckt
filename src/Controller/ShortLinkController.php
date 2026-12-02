@@ -51,7 +51,7 @@ final class ShortLinkController extends AbstractController
     {
         $query = $this->countedAs($slug);
 
-        if ($query === null) {
+        if (null === $query) {
             throw $this->createNotFoundException(sprintf('Short link "%s" not found.', $slug));
         }
 
@@ -65,14 +65,14 @@ final class ShortLinkController extends AbstractController
     {
         $parts = explode('-', $slug);
 
-        if (\count($parts) !== 2 || !isset(self::PRINT_CAMPAIGNS[$parts[0]])) {
+        if (2 !== \count($parts) || !isset(self::PRINT_CAMPAIGNS[$parts[0]])) {
             return null;
         }
 
         [$prefix, $code] = $parts;
         $query = ['mtm_campaign' => self::PRINT_CAMPAIGNS[$prefix], 'mtm_medium' => 'print'];
 
-        if ($prefix === 'sm') {
+        if ('sm' === $prefix) {
             return isset(self::SIGNATURE_MODELS[$code]) ? $query + ['mtm_kwd' => self::SIGNATURE_MODELS[$code]] : null;
         }
 

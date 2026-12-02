@@ -12,9 +12,9 @@ use Krausgebaut\KongtentBundle\Block\HeadingBlock;
 use Krausgebaut\KongtentBundle\Client;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
@@ -23,8 +23,8 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
 use Symfony\Component\Serializer\Normalizer\ArrayDenormalizer;
-use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class DefaultController extends AbstractController
@@ -63,7 +63,7 @@ final class DefaultController extends AbstractController
     {
         // A relative path would resolve against the working directory of the process.
         $printableModels = $this->serializer->deserialize(
-            file_get_contents($this->getParameter('kernel.project_dir') . '/config/advintage-landing-page.json'),
+            file_get_contents($this->getParameter('kernel.project_dir').'/config/advintage-landing-page.json'),
             'App\Entity\PrintableModel[]',
             'json'
         );
@@ -76,7 +76,7 @@ final class DefaultController extends AbstractController
     #[Route('/kontakt', name: 'app_contact', methods: ['GET', 'POST'])]
     public function contact(Request $request): Response
     {
-        if ($request->isMethod('POST') === false) {
+        if (false === $request->isMethod('POST')) {
             $discountCode = (string) $request->query->get('discount-code', '');
 
             return $this->renderContactPage(['discountCode' => $discountCode]);
@@ -89,7 +89,7 @@ final class DefaultController extends AbstractController
 
         // A clear bot signal gets a fake success, so the bot learns nothing.
         $honeypot = trim((string) $request->request->get('website', ''));
-        if ($honeypot !== '' || $timestampState === TimestampState::Invalid || $timestampState === TimestampState::TooFast) {
+        if ('' !== $honeypot || TimestampState::Invalid === $timestampState || TimestampState::TooFast === $timestampState) {
             $this->addFlash('contact_success', true);
 
             return $this->redirectToRoute('app_contact');
@@ -108,22 +108,22 @@ final class DefaultController extends AbstractController
             $errors[$violation->getPropertyPath()] ??= $violation->getMessage();
         }
 
-        if ($this->isCsrfTokenValid('contact', (string) $request->request->get('_token')) === false) {
+        if (false === $this->isCsrfTokenValid('contact', (string) $request->request->get('_token'))) {
             $errors['form'] = 'Deine Sitzung ist abgelaufen. Bitte sende das Formular noch einmal ab.';
         }
 
         // A stale signature is a real visitor whose form sat open too long.
-        if ($timestampState === TimestampState::Expired) {
+        if (TimestampState::Expired === $timestampState) {
             $errors['form'] = 'Das Formular war zu lange geöffnet. Bitte sende es noch einmal ab.';
         }
 
-        if ($errors !== []) {
+        if ([] !== $errors) {
             return $this->renderContactErrors($request, $errors);
         }
 
         // Per IP, so a scraped token cannot be replayed into a flood.
 
-        if ($this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted() === false) {
+        if (false === $this->contactFormLimiter->create($request->getClientIp() ?? 'anonymous')->consume(1)->isAccepted()) {
             return $this->renderContactErrors($request, [
                 'form' => 'Es sind zu viele Nachrichten eingegangen. Bitte versuche es später noch einmal.',
             ]);
@@ -187,7 +187,7 @@ final class DefaultController extends AbstractController
     {
         $focus = null;
         foreach (array_keys($errors) as $field) {
-            if ($field !== 'form') {
+            if ('form' !== $field) {
                 $focus = $field;
                 break;
             }
@@ -205,12 +205,14 @@ final class DefaultController extends AbstractController
     }
 
     #[Route('/kontakt-per-email', name: 'app_contact_email', methods: ['GET'])]
-    public function emailRedirect(): Response {
-        return $this->redirect('mailto:' . $this->getParameter('app.contact_email_address'));
+    public function emailRedirect(): Response
+    {
+        return $this->redirect('mailto:'.$this->getParameter('app.contact_email_address'));
     }
 
     #[Route('/kontakt-per-whats-app', name: 'app_contact_whats_app', methods: ['GET'])]
-    public function whatsAppRedirect(): Response {
+    public function whatsAppRedirect(): Response
+    {
         return $this->redirect($this->getParameter('app.whats_app_url'));
     }
 
@@ -230,7 +232,7 @@ final class DefaultController extends AbstractController
         }
 
         return new Response(
-            $rules . "\nSitemap: {$sitemap}\n",
+            $rules."\nSitemap: {$sitemap}\n",
             Response::HTTP_OK,
             ['Content-Type' => 'text/plain; charset=UTF-8'],
         );
@@ -267,15 +269,16 @@ final class DefaultController extends AbstractController
         }
 
         $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
-            . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-            . $urls
-            . "</urlset>\n";
+            ."<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            .$urls
+            ."</urlset>\n";
 
         return new Response($xml, Response::HTTP_OK, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
     #[Route('/bewerten', name: 'app_review', methods: ['GET'])]
-    public function review(): Response {
+    public function review(): Response
+    {
         return $this->redirect($this->getParameter('app.google_review_url'));
     }
 

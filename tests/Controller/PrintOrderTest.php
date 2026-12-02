@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Controller;
 
 use App\Dto\UsageContext;
-use App\Service\HostResolver;
 use App\Service\PlatformFetcher;
 use App\Service\SignedTimestamp;
 use App\Tests\Double\FixedHostResolver;

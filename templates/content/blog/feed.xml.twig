@@ -12,8 +12,8 @@
 {% for post in posts %}
     <entry>
         <title>{{ post.headline }}</title>
-        <id>{{ url('app_blog_post', { year: post.getYear(), slug: post.slug }) }}</id>
-        <link rel="alternate" type="text/html" href="{{ url('app_blog_post', { year: post.getYear(), slug: post.slug }) }}"/>
+        <id>{{ url('app_blog_post', {year: post.getYear(), slug: post.slug}) }}</id>
+        <link rel="alternate" type="text/html" href="{{ url('app_blog_post', {year: post.getYear(), slug: post.slug}) }}"/>
         <updated>{{ post.date|date('c', false) }}</updated>
         <summary type="html">{{ post.teaser|replace({'href="/': 'href="' ~ app.request.schemeAndHttpHost ~ '/'}) }}</summary>
         <content type="html">

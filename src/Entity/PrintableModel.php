@@ -13,14 +13,6 @@ class PrintableModel
     protected string $authorUrl;
     protected string $platform;
 
-    /**
-     * @param string $imageName
-     * @param string $modelName
-     * @param string $modelUrl
-     * @param string $authorName
-     * @param string $authorUrl
-     * @param string $platform
-     */
     public function __construct(string $imageName, string $modelName, string $modelUrl, string $authorName, string $authorUrl, string $platform)
     {
         $this->imageName = $imageName;

@@ -32,7 +32,7 @@ final class SignedTimestamp
 
     public function state(string $timestamp, string $signature): TimestampState
     {
-        if ($timestamp === '' || hash_equals($this->sign($timestamp), $signature) === false) {
+        if ('' === $timestamp || false === hash_equals($this->sign($timestamp), $signature)) {
             return TimestampState::Invalid;
         }
 
@@ -54,7 +54,7 @@ final class SignedTimestamp
      */
     public function reissueOrKeep(string $timestamp, string $signature): array
     {
-        if ($timestamp !== ''
+        if ('' !== $timestamp
             && hash_equals($this->sign($timestamp), $signature)
             && time() - (int) $timestamp <= self::LIFETIME
         ) {

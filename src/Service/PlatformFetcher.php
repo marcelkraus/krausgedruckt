@@ -42,7 +42,7 @@ final class PlatformFetcher
     {
         $host = parse_url($url, PHP_URL_HOST);
 
-        if (is_string($host) === false || $host === '' || str_starts_with($host, '.')) {
+        if (false === is_string($host) || '' === $host || str_starts_with($host, '.')) {
             return null;
         }
 
@@ -109,23 +109,23 @@ final class PlatformFetcher
                     'resolve' => [$checked['host'] => $checked['ip']],
                 ];
 
-                if ($payload !== null) {
+                if (null !== $payload) {
                     $options['headers']['Content-Type'] = 'application/json';
                     $options['body'] = $payload;
                 }
 
-                $response = $this->httpClient->request($payload === null ? 'GET' : 'POST', $checked['url'], $options);
+                $response = $this->httpClient->request(null === $payload ? 'GET' : 'POST', $checked['url'], $options);
 
                 $status = $response->getStatusCode();
 
                 if ($status >= 300 && $status < 400) {
-                    if ($payload !== null) {
+                    if (null !== $payload) {
                         throw new LookupFailedException(LookupFailure::Unreachable, 'A posted request was redirected.');
                     }
 
                     $location = $response->getHeaders(false)['location'][0] ?? null;
 
-                    if (is_string($location) === false || $location === '') {
+                    if (false === is_string($location) || '' === $location) {
                         throw new LookupFailedException(LookupFailure::Unreachable, 'Redirect without a target.');
                     }
 
@@ -134,7 +134,7 @@ final class PlatformFetcher
                     continue;
                 }
 
-                if ($status !== 200) {
+                if (200 !== $status) {
                     throw new LookupFailedException(LookupFailure::Unreachable, sprintf('Answered %d.', $status));
                 }
 
@@ -159,11 +159,11 @@ final class PlatformFetcher
     {
         $parts = parse_url($url);
 
-        if ($parts === false || ($parts['scheme'] ?? null) !== 'https') {
+        if (false === $parts || ($parts['scheme'] ?? null) !== 'https') {
             throw new LookupFailedException(LookupFailure::UnsupportedAddress, 'Only https is fetched.');
         }
 
-        if (isset($parts['port']) && $parts['port'] !== 443) {
+        if (isset($parts['port']) && 443 !== $parts['port']) {
             throw new LookupFailedException(LookupFailure::UnsupportedAddress, 'Only the default port is fetched.');
         }
 
@@ -172,20 +172,20 @@ final class PlatformFetcher
             throw new LookupFailedException(LookupFailure::UnsupportedAddress, 'No credentials are sent.');
         }
 
-        if ($this->platformOf($url) === null) {
+        if (null === $this->platformOf($url)) {
             throw new LookupFailedException(LookupFailure::UnsupportedAddress, 'Host is not a platform we read.');
         }
 
         $host = strtolower($parts['host']);
         $addresses = $this->hostResolver->resolve($host);
 
-        if ($addresses === []) {
+        if ([] === $addresses) {
             throw new LookupFailedException(LookupFailure::Unreachable, 'Host does not resolve.');
         }
 
         // Every answer is checked, so a public-and-private name fails.
         foreach ($addresses as $address) {
-            if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            if (false === filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
                 throw new LookupFailedException(LookupFailure::UnsupportedAddress, 'Host points into a reserved range.');
             }
         }
@@ -222,8 +222,8 @@ final class PlatformFetcher
         $header = $headers['content-type'][0] ?? '';
         $type = strtolower(trim(explode(';', $header)[0]));
 
-        if (in_array($type, $allowedTypes, true) === false) {
-            throw new LookupFailedException(LookupFailure::Unreachable, sprintf('Answered with %s.', $type !== '' ? $type : 'no media type'));
+        if (false === in_array($type, $allowedTypes, true)) {
+            throw new LookupFailedException(LookupFailure::Unreachable, sprintf('Answered with %s.', '' !== $type ? $type : 'no media type'));
         }
 
         return $type;

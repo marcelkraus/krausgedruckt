@@ -7,18 +7,18 @@
     <div class="rounded-2xl border border-neutral-200 bg-surface-warm p-8">
         <h2 class="font-display text-xl font-bold text-neutral-900">{{ title }}</h2>
         <p class="mt-3 text-base leading-relaxed text-neutral-600">{{ text }}</p>
-        <div class="mt-6">{% block actions_boxed %}{{ include('partials/_button.html.twig', { href: href, label: label, icon: icon|default(null) }, with_context = false) }}{% endblock %}</div>
+        <div class="mt-6">{% block actions_boxed %}{{ include('partials/_button.html.twig', {href: href, label: label, icon: icon|default(null)}, with_context: false) }}{% endblock %}</div>
     </div>
 {% else %}
     {% set ground = tone|default('warm') == 'plain' ? 'border-y border-neutral-200 bg-white' : 'border-t border-neutral-200 bg-surface-warm' %}
     <section class="{{ ground }}">
         <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-8">
             <div class="max-w-2xl">
-                {% if eyebrow|default(null) %}<div class="mb-5">{{ include('partials/_eyebrow.html.twig', { text: eyebrow }, with_context = false) }}</div>{% endif %}
+                {% if eyebrow|default(null) %}<div class="mb-5">{{ include('partials/_eyebrow.html.twig', {text: eyebrow}, with_context: false) }}</div>{% endif %}
                 <h2 class="font-display text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl">{{ title }}</h2>
                 <p class="mt-3 text-base leading-relaxed text-neutral-600">{{ text }}</p>
             </div>
-            <div class="shrink-0 self-start lg:self-auto">{% block actions %}{{ include('partials/_button.html.twig', { href: href, label: label, icon: icon|default(null) }, with_context = false) }}{% endblock %}</div>
+            <div class="shrink-0 self-start lg:self-auto">{% block actions %}{{ include('partials/_button.html.twig', {href: href, label: label, icon: icon|default(null)}, with_context: false) }}{% endblock %}</div>
         </div>
     </section>
 {% endif %}

@@ -13,7 +13,7 @@ final class DnsHostResolver implements HostResolver
     {
         $records = @dns_get_record($host, DNS_A | DNS_AAAA);
 
-        if ($records === false) {
+        if (false === $records) {
             return [];
         }
 
@@ -22,7 +22,7 @@ final class DnsHostResolver implements HostResolver
         foreach ($records as $record) {
             $address = $record['ip'] ?? $record['ipv6'] ?? null;
 
-            if (is_string($address) && $address !== '') {
+            if (is_string($address) && '' !== $address) {
                 $addresses[] = $address;
             }
         }

@@ -26,14 +26,14 @@ final class PrintablesReader implements ModelReader
 
     public function supports(string $url): bool
     {
-        return $this->fetcher->platformOf($url) === 'Printables';
+        return 'Printables' === $this->fetcher->platformOf($url);
     }
 
     public function read(string $url): ModelPreview
     {
         $id = $this->idOf($url);
 
-        if ($id === null) {
+        if (null === $id) {
             throw new LookupFailedException(LookupFailure::NotAModelPage);
         }
 
@@ -47,7 +47,7 @@ final class PrintablesReader implements ModelReader
 
         $print = $answer['data']['print'] ?? null;
 
-        if (is_array($print) === false || is_string($print['name'] ?? null) === false) {
+        if (false === is_array($print) || false === is_string($print['name'] ?? null)) {
             throw new LookupFailedException(LookupFailure::NoMetadata);
         }
 
@@ -56,7 +56,7 @@ final class PrintablesReader implements ModelReader
         return new ModelPreview(
             title: $this->decoded($print['name']),
             description: is_string($print['summary'] ?? null) ? $this->decoded(strip_tags($print['summary'])) : '',
-            imageUrl: is_string($path) && $path !== '' ? self::MEDIA_BASE.$this->thumbnail(ltrim($path, '/')) : null,
+            imageUrl: is_string($path) && '' !== $path ? self::MEDIA_BASE.$this->thumbnail(ltrim($path, '/')) : null,
             url: $url,
             platform: 'Printables',
             license: is_string($print['license']['name'] ?? null) ? $this->decoded($print['license']['name']) : null,
@@ -69,7 +69,7 @@ final class PrintablesReader implements ModelReader
         $cut = strrpos($path, '/');
         $format = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 
-        if ($cut === false || $format === '') {
+        if (false === $cut || '' === $format) {
             return $path;
         }
 
@@ -86,10 +86,10 @@ final class PrintablesReader implements ModelReader
     {
         $path = parse_url($url, PHP_URL_PATH);
 
-        if (is_string($path) === false) {
+        if (false === is_string($path)) {
             return null;
         }
 
-        return preg_match('#/model/(\d{1,12})(?!\d)#', $path, $found) === 1 ? $found[1] : null;
+        return 1 === preg_match('#/model/(\d{1,12})(?!\d)#', $path, $found) ? $found[1] : null;
     }
 }

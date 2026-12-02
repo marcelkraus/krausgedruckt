@@ -8,7 +8,7 @@
     <section class="border-b border-neutral-200 bg-surface-warm pt-20">
         <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:px-8 lg:py-20">
             <div class="order-2 lg:order-1">
-                {{ include('partials/_eyebrow.html.twig', { text: 'App für iPhone, iPad und Mac' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'App für iPhone, iPad und Mac'}) }}
                 <h1 class="mt-5 font-display text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
                     Der 3D-Druck-Kostenrechner.
                     <span class="mt-3 block text-[0.8em] text-accent-on-light">Alles, was du für deine Kalkulation brauchst.</span>
@@ -26,7 +26,7 @@
     <section class="mx-auto max-w-6xl px-6 py-16 lg:px-8 lg:py-20">
         <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-                {{ include('partials/_eyebrow.html.twig', { text: 'Funktionsumfang' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'Funktionsumfang'}) }}
                 <h2 class="mt-5 font-display text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
                     Die Kosten im Blick.
                     <span class="mt-3 block text-[0.8em] text-accent-on-light">Einfach. Schnell. Kostenlos.</span>
@@ -39,7 +39,7 @@
             </div>
 
             <div class="rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
-                {{ include('partials/_eyebrow.html.twig', { text: 'PLUS' }) }}
+                {{ include('partials/_eyebrow.html.twig', {text: 'PLUS'}) }}
                 <h3 class="mt-4 font-display text-xl font-bold text-neutral-900">
                     Du willst mehr?
                     <span class="mt-3 block text-[0.8em] text-accent-on-light">Dann wird es Zeit für PLUS.</span>
@@ -57,13 +57,13 @@
         title: 'Du möchtest auch eine App?<br>Ich baue auch Software.',
         text: 'Der 3D-Druck-Kostenrechner ist ein Teil meines Portfolios. Unter der Marke <strong>krausgebaut</strong> baue ich Apps &amp; Websites – und kümmere mich auf Wunsch auch um die IT vor Ort.',
         href: 'https://www.krausgebaut.de',
-        label: 'krausgebaut besuchen'
-    }, with_context = false) }}
+        label: 'krausgebaut besuchen',
+    }, with_context: false) }}
 
     {% embed 'partials/_conversion_band.html.twig' with {
         title: 'Jetzt kostenlos herunterladen.',
         text: 'Verfügbar für iPhone, iPad und Mac.',
-        appStoreUrlMobile: appStoreUrlMobile
+        appStoreUrlMobile: appStoreUrlMobile,
     } only %}
         {% block actions %}
             <a href="{{ appStoreUrlMobile }}"><img src="{{ asset('images/app-store-badge-mobile.svg') }}" alt="Laden im App Store" class="h-14"></a>

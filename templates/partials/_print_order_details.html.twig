@@ -27,7 +27,7 @@
             <label for="f_color" class="block font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Farbe</label>
             <input type="text" id="f_color" name="color" value="{{ old.color|default('') }}" placeholder="z. B. Schwarz, Rot oder Gelb"
                    {%- if errors.color is defined %} aria-invalid="true" aria-describedby="e_color"{% endif %}
-                   class="{{ include('partials/_field_class.html.twig', { invalid: errors.color is defined }, with_context = false) }}">
+                   class="{{ include('partials/_field_class.html.twig', {invalid: errors.color is defined}, with_context: false) }}">
             {% if errors.color is defined %}<p id="e_color" class="mt-2 text-sm font-semibold text-error">{{ errors.color }}</p>{% endif %}
             <p class="mt-2 text-sm leading-relaxed text-neutral-600">Je höher deine Anforderungen an das Material sind, desto kleiner wird die Farbauswahl. Im Angebot sage ich dir, was möglich ist.</p>
         </div>
@@ -36,7 +36,7 @@
             <label for="f_message" class="block font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Anmerkungen</label>
             <textarea id="f_message" name="message" rows="4" placeholder="Gibt es noch etwas, was ich wissen sollte oder was dir wichtig ist?"
                       {%- if errors.message is defined %} aria-invalid="true" aria-describedby="e_message"{% endif %}
-                      class="{{ include('partials/_field_class.html.twig', { invalid: errors.message is defined }, with_context = false) }}">{{ old.message|default('') }}</textarea>
+                      class="{{ include('partials/_field_class.html.twig', {invalid: errors.message is defined}, with_context: false) }}">{{ old.message|default('') }}</textarea>
             {% if errors.message is defined %}<p id="e_message" class="mt-2 text-sm font-semibold text-error">{{ errors.message }}</p>{% endif %}
         </div>
     </section>

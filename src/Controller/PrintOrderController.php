@@ -55,16 +55,16 @@ final class PrintOrderController extends AbstractController
     #[Route('/modell-drucken', name: 'app_print_order', methods: ['GET', 'POST'])]
     public function assistant(Request $request): Response
     {
-        if ($request->isMethod('POST') === false) {
+        if (false === $request->isMethod('POST')) {
             $url = trim((string) $request->query->get('url', ''));
 
-            return $url === ''
+            return '' === $url
                 ? $this->renderAssistant()
                 : $this->renderAssistant(['url' => $url], ...$this->look($request, $url));
         }
 
         // Checked before anything reaches outwards; a campaign GET carries no token.
-        if ($this->isCsrfTokenValid('print_order', (string) $request->request->get('_token')) === false) {
+        if (false === $this->isCsrfTokenValid('print_order', (string) $request->request->get('_token'))) {
             return $this->renderAssistant(
                 $request->request->all(),
                 null,
@@ -94,13 +94,13 @@ final class PrintOrderController extends AbstractController
     public function image(Request $request, PlatformFetcher $fetcher): Response
     {
         // Path and query only: the host differs behind a tunnel or a proxy.
-        if ($this->uriSigner->check($request->getRequestUri()) === false) {
+        if (false === $this->uriSigner->check($request->getRequestUri())) {
             throw $this->createNotFoundException();
         }
 
         $limit = $this->imageLimiter->create($request->getClientIp() ?? 'anonymous')->consume();
 
-        if ($limit->isAccepted() === false) {
+        if (false === $limit->isAccepted()) {
             throw new TooManyRequestsHttpException($limit->getRetryAfter()->getTimestamp() - time());
         }
 
@@ -127,11 +127,11 @@ final class PrintOrderController extends AbstractController
      */
     private function look(Request $request, string $url): array
     {
-        if ($url === '') {
+        if ('' === $url) {
             return [null, null];
         }
 
-        if ($this->lookupLimiter->create($request->getClientIp() ?? 'anonymous')->consume()->isAccepted() === false) {
+        if (false === $this->lookupLimiter->create($request->getClientIp() ?? 'anonymous')->consume()->isAccepted()) {
             return [null, 'Das waren gerade viele Anfragen. Schick mir den Link trotzdem – ich sehe selbst nach.'];
         }
 
@@ -156,7 +156,7 @@ final class PrintOrderController extends AbstractController
         // A clear bot signal gets a fake success, so the bot learns nothing.
         $honeypot = trim((string) $request->request->get('website', ''));
 
-        if ($honeypot !== '' || $timestampState === TimestampState::Invalid || $timestampState === TimestampState::TooFast) {
+        if ('' !== $honeypot || TimestampState::Invalid === $timestampState || TimestampState::TooFast === $timestampState) {
             $this->addFlash('print_order_success', true);
 
             return $this->redirectToRoute('app_print_order');
@@ -181,16 +181,16 @@ final class PrintOrderController extends AbstractController
         }
 
         // A stale signature is a real visitor whose form sat open too long.
-        if ($timestampState === TimestampState::Expired) {
+        if (TimestampState::Expired === $timestampState) {
             $errors['form'] = 'Das Formular war zu lange geöffnet. Bitte sende es noch einmal ab.';
         }
 
-        if ($errors !== []) {
+        if ([] !== $errors) {
             return $this->renderErrors($request, $errors);
         }
 
         // Unthrottled, a route that mails an address the sender picks is an open relay.
-        if ($this->orderLimiter->create($request->getClientIp() ?? 'anonymous')->consume()->isAccepted() === false) {
+        if (false === $this->orderLimiter->create($request->getClientIp() ?? 'anonymous')->consume()->isAccepted()) {
             return $this->renderErrors($request, [
                 'form' => 'Es sind zu viele Anfragen eingegangen. Bitte versuche es später noch einmal.',
             ]);
@@ -257,7 +257,7 @@ final class PrintOrderController extends AbstractController
 
         $focus = null;
         foreach (array_keys($errors) as $field) {
-            if ($field !== 'form') {
+            if ('form' !== $field) {
                 $focus = $field;
                 break;
             }
@@ -294,7 +294,7 @@ final class PrintOrderController extends AbstractController
         return $this->render('content/print-order.html.twig', [
             'errors' => $errors,
             'focus' => $focus,
-            'imageUrl' => $preview?->imageUrl !== null ? $this->signedImageUrl($preview->imageUrl) : null,
+            'imageUrl' => null !== $preview?->imageUrl ? $this->signedImageUrl($preview->imageUrl) : null,
             'lookupError' => $lookupError,
             'old' => $old,
             'preview' => $preview,

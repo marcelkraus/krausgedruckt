@@ -2,12 +2,12 @@
    focused but never clicked. Expects: post. #}
 {% embed 'partials/_card.html.twig' with {
     class: class|default(''),
-    href: path('app_blog_post', { year: post.getYear(), slug: post.slug }),
+    href: path('app_blog_post', {year: post.getYear(), slug: post.slug}),
     title: post.headline,
     meta: post.date|format_datetime(pattern: 'd. MMMM yyyy', locale: 'de', timezone: false),
     datetime: post.date|date('Y-m-d', false),
     picture: post.coverImage,
-    teaser: post.teaser
+    teaser: post.teaser,
 } only %}
     {% block media %}
         {% if picture %}

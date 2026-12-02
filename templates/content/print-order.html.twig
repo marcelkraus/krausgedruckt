@@ -37,7 +37,7 @@
             </div>
         </section>
     {% else %}
-        {{ include('partials/_print_order_steps.html.twig', { current: open ? 2 : 1 }, with_context = false) }}
+        {{ include('partials/_print_order_steps.html.twig', {current: open ? 2 : 1}, with_context: false) }}
 
         {# One form, so the address exists once; Enter triggers “Weiter”, the first submit. #}
         <form method="post" action="{{ path('app_print_order') }}" novalidate{% if focus %} data-error-focus="{{ focus }}"{% endif %}>
@@ -51,9 +51,9 @@
                 <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            {{ include('partials/_print_order_model.html.twig', { open: open }) }}
-            {{ include('partials/_print_order_details.html.twig', { open: open }) }}
-            {{ include('partials/_print_order_contact.html.twig', { open: open }) }}
+            {{ include('partials/_print_order_model.html.twig', {open: open}) }}
+            {{ include('partials/_print_order_details.html.twig', {open: open}) }}
+            {{ include('partials/_print_order_contact.html.twig', {open: open}) }}
         </form>
     {% endif %}
 
@@ -80,7 +80,7 @@
                     {{ include('partials/_link_arrow.html.twig', {
                         href: path('app_contact'),
                         label: 'Zum Kontaktformular',
-                    }, with_context = false) }}
+                    }, with_context: false) }}
                 </div>
             </div>
         </div>
@@ -89,7 +89,7 @@
 
 {% block javascript %}
     {{ parent() }}
-    {{ include('partials/_error_focus.html.twig', {}, with_context = false) }}
+    {{ include('partials/_error_focus.html.twig', {}, with_context: false) }}
     {% if not done %}
         <script>
             (function () {

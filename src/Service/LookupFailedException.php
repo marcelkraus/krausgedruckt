@@ -11,6 +11,6 @@ final class LookupFailedException extends \RuntimeException
 {
     public function __construct(public readonly LookupFailure $failure, string $message = '', ?\Throwable $previous = null)
     {
-        parent::__construct($message !== '' ? $message : $failure->name, 0, $previous);
+        parent::__construct('' !== $message ? $message : $failure->name, 0, $previous);
     }
 }

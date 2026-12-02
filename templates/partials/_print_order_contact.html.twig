@@ -17,7 +17,7 @@
             <label for="f_email" class="block font-mono text-xs uppercase tracking-[0.15em] text-neutral-600">Deine E-Mail-Adresse <span class="text-accent-on-light" aria-hidden="true">*</span></label>
             <input type="email" id="f_email" name="email" value="{{ old.email|default('') }}" autocomplete="email" aria-required="true"
                    {%- if errors.email is defined %} aria-invalid="true" aria-describedby="e_email"{% endif %}
-                   class="{{ include('partials/_field_class.html.twig', { invalid: errors.email is defined }, with_context = false) }} max-w-md">
+                   class="{{ include('partials/_field_class.html.twig', {invalid: errors.email is defined}, with_context: false) }} max-w-md">
             {% if errors.email is defined %}<p id="e_email" class="mt-2 text-sm font-semibold text-error">{{ errors.email }}</p>{% endif %}
             <p class="mt-2 text-sm leading-relaxed text-neutral-600">Ich verwende deine E-Mail-Adresse, um dir ein persönliches Angebot zukommen zu lassen. Dieses Angebot ist kostenlos und unverbindlich.</p>
         </div>
@@ -25,7 +25,7 @@
         <p class="mt-8 text-base leading-relaxed text-neutral-900">Unverbindlich und kostenlos. Ein Auftrag entsteht erst, wenn du mein Angebot freigibst.</p>
 
         <div class="mt-5 flex flex-wrap items-center gap-4">
-            <button type="submit" class="{{ include('partials/_button_class.html.twig', {}, with_context = false) }}">
+            <button type="submit" class="{{ include('partials/_button_class.html.twig', {}, with_context: false) }}">
                 Anfrage senden
                 <span class="transition-transform group-hover:translate-x-1">{{ icons.icon('arrow', 'h-4 w-4') }}</span>
             </button>

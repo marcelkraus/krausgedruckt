@@ -14,11 +14,11 @@
                     label: 'Alle Beiträge',
                     back: true,
                     tone: 'muted',
-                }, with_context = false) }}
+                }, with_context: false) }}
 
                 <div class="mt-8 max-w-3xl">
                     {% if post.category %}
-                        {{ include('partials/_eyebrow.html.twig', { text: post.category }, with_context = false) }}
+                        {{ include('partials/_eyebrow.html.twig', {text: post.category}, with_context: false) }}
                     {% endif %}
                     <h1 class="mt-5 font-display text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">{{ post.headline }}</h1>
                     <p class="mt-5 text-lg leading-relaxed text-neutral-600" data-generated>{{ post.teaser|raw }}</p>
@@ -38,10 +38,10 @@
 
         <div class="mx-auto max-w-6xl px-6 py-12 lg:px-8 lg:py-16">
             <div class="prose prose-neutral max-w-3xl prose-a:font-semibold prose-a:text-accent-on-light prose-a:no-underline prose-a:hover:underline prose-headings:font-display">
-                {% include '@Kongtent/blocks.html.twig' with { blocks: post.blocks } only %}
+                {{ include('@Kongtent/blocks.html.twig', {blocks: post.blocks}, false) }}
             </div>
         </div>
 
-        {{ include('partials/_conversion_band.html.twig', { title: 'Und jetzt deins?', text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten.' }, with_context = false) }}
+        {{ include('partials/_conversion_band.html.twig', {title: 'Und jetzt deins?', text: 'Erzähle mir von deiner Idee – unverbindlich und ohne Kosten.'}, with_context: false) }}
     </article>
 {% endblock %}

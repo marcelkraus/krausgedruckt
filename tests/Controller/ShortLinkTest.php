@@ -17,14 +17,14 @@ final class ShortLinkTest extends WebTestCase
     {
         foreach (ShortLinkController::PRINT_EDITIONS as $prefix => $codes) {
             foreach ($codes as $code) {
-                $query = 'mtm_campaign=' . ShortLinkController::PRINT_CAMPAIGNS[$prefix] . '&mtm_medium=print&mtm_kwd=' . $code;
+                $query = 'mtm_campaign='.ShortLinkController::PRINT_CAMPAIGNS[$prefix].'&mtm_medium=print&mtm_kwd='.$code;
 
-                yield $prefix . '-' . $code => [$prefix . '-' . $code, $query];
+                yield $prefix.'-'.$code => [$prefix.'-'.$code, $query];
             }
         }
 
         foreach (ShortLinkController::SIGNATURE_MODELS as $code => $slug) {
-            yield 'sm-' . $code => ['sm-' . $code, 'mtm_campaign=signature-model&mtm_medium=print&mtm_kwd=' . $slug];
+            yield 'sm-'.$code => ['sm-'.$code, 'mtm_campaign=signature-model&mtm_medium=print&mtm_kwd='.$slug];
         }
     }
 
@@ -33,9 +33,9 @@ final class ShortLinkTest extends WebTestCase
     {
         $client = static::createClient();
 
-        $client->request('GET', '/s/' . $slug);
+        $client->request('GET', '/s/'.$slug);
 
-        self::assertResponseRedirects('/?' . $query, 302);
+        self::assertResponseRedirects('/?'.$query, 302);
     }
 
     /**
@@ -58,7 +58,7 @@ final class ShortLinkTest extends WebTestCase
 
         $client->request('GET', $path);
 
-        self::assertResponseRedirects('/?' . $query, 302);
+        self::assertResponseRedirects('/?'.$query, 302);
     }
 
     /**
