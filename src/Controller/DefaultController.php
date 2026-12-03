@@ -51,9 +51,10 @@ final class DefaultController extends AbstractController
     }
 
     #[Route('/', name: 'app_homepage', methods: ['GET'])]
-    public function homepage(Client $kongtent): Response
+    public function homepage(Client $kongtent, Request $request): Response
     {
         return $this->render('content/homepage.html.twig', [
+            'contact_card_offered' => ShortLinkController::PRINT_CAMPAIGNS['bc'] === $request->query->get('mtm_campaign'),
             'posts' => array_slice($kongtent->all(), 0, self::HOMEPAGE_POST_LIMIT),
         ]);
     }

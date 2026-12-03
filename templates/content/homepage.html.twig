@@ -37,6 +37,12 @@
     <section class="border-b border-neutral-200 bg-surface-warm pt-20">
         <div class="items-stretch lg:grid lg:grid-cols-2">
             <div class="animate-rise mx-auto w-full max-w-[36rem] px-6 py-16 lg:mr-0 lg:ml-auto lg:py-24 lg:pr-12 lg:pl-8">
+                {% if contact_card_offered %}
+                    <div class="mb-10 flex flex-col items-start gap-4 rounded-xl border border-neutral-200 bg-white p-5">
+                        <p class="leading-relaxed text-neutral-700">Danke für den Scan meiner Visitenkarte. Speichere meinen Kontakt direkt in deinem Adressbuch.</p>
+                        <a href="{{ path('app_contact_card') }}" class="{{ include('partials/_button_class.html.twig', {size: 'compact'}, with_context: false) }}">Kontakt speichern</a>
+                    </div>
+                {% endif %}
                 {{ include('partials/_eyebrow.html.twig', {text: '3D-Druck aus Erftstadt bei Köln'}) }}
                 <h1 class="mt-6 font-display text-4xl font-bold leading-[1.1] tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl">
                     <span class="text-accent-on-light">Du hast die Idee.</span><br>
