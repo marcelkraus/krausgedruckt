@@ -9,9 +9,6 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class HeadingTest extends WebTestCase
 {
-    // The two heroes that lead with the flourish, by decision; a third is drift.
-    private const REVERSED = ['/', '/modell-drucken'];
-
     /**
      * @return iterable<string, array{string}>
      */
@@ -55,10 +52,9 @@ final class HeadingTest extends WebTestCase
                 $before .= $node->textContent;
             }
 
-            $reversed = 'h1' === $heading->tagName && \in_array($path, self::REVERSED, true);
             $text = trim(mb_substr((string) $heading->textContent, 0, 40));
 
-            self::assertSame($reversed, '' === trim($before), "{$path}: “{$text}”");
+            self::assertNotSame('', trim($before), "{$path}: “{$text}”");
         }
     }
 }
