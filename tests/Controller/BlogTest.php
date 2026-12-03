@@ -29,8 +29,8 @@ final class BlogTest extends WebTestCase
         self::assertStringContainsString('<dt>Farbe &lt;b&gt;</dt>', $entry);
         self::assertStringContainsString('<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">', $entry);
         self::assertStringContainsString('<a href="http://localhost/kontakt">', $entry);
-        self::assertStringContainsString('Foto: <a href="http://localhost/fotograf">', $entry);
-        self::assertStringContainsString('<a href="http://localhost/werkstatt">', (string) $document->getElementsByTagName('summary')->item(0)?->textContent);
+        self::assertStringContainsString('Foto: <a href="http://localhost/kontakt">', $entry);
+        self::assertStringContainsString('<a href="http://localhost/modell-drucken">', (string) $document->getElementsByTagName('summary')->item(0)?->textContent);
     }
 
     public function testAPostAnswersOnlyUnderTheYearOfItsDate(): void
@@ -92,7 +92,7 @@ final class BlogTest extends WebTestCase
         self::assertCount(1, $page->filter('.prose h2'));
         self::assertCount(1, $page->filter('.prose a[href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"]'));
         self::assertCount(1, $page->filter('.prose figure > figcaption[data-generated] a[href="https://www.printables.com/model/391349"]'));
-        self::assertCount(1, $page->filter('.prose li figcaption[data-generated] a[href="/fotograf"]'));
+        self::assertCount(1, $page->filter('.prose li figcaption[data-generated] a[href="/kontakt"]'));
     }
 
     public function testTheTeaserCarriesItsLinkOnlyInThePost(): void
@@ -100,10 +100,12 @@ final class BlogTest extends WebTestCase
         $client = static::createClient();
 
         $post = $client->request('GET', '/blog/2026/jeder-block-einmal');
-        self::assertCount(1, $post->filter('p[data-generated] a[href="/werkstatt"]'));
+        self::assertCount(1, $post->filter('p[data-generated] a[href="/modell-drucken"]'));
 
         foreach (['/', '/blog'] as $path) {
-            self::assertCount(0, $client->request('GET', $path)->filter('a[href="/werkstatt"]'), $path);
+            $teaser = $client->request('GET', $path)->filterXPath('//p[contains(., "Ein Testbeitrag mit")]');
+            self::assertCount(1, $teaser, $path);
+            self::assertCount(0, $teaser->filter('a'), $path);
         }
     }
 

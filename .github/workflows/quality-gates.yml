@@ -83,7 +83,9 @@ jobs:
       # kongtent answers and no key is needed.
       - name: Check every page at every width
         run: |
-          APP_ENV=test php -S 127.0.0.1:8000 -t public > /dev/null 2>&1 &
+          # The runner's php.ini leaves the environment out of `$_SERVER`, so without
+          # `E` the server would ignore `APP_ENV` and ask the real kongtent.
+          APP_ENV=test php -d variables_order=EGPCS -S 127.0.0.1:8000 -t public > /dev/null 2>&1 &
           for attempt in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8000/ && break; sleep 0.5; done
           bin/check-widths http://127.0.0.1:8000
 
